@@ -23,31 +23,29 @@ return {
         treesitter = true,
         native_lsp = { enabled = true },
       },
+      custom_highlights = function(colors)
+        return {
+          -- text selection (visual mode)
+          Visual = { bg = colors.surface0, fg = "NONE" }, -- lighter than surface1/2
+          VisualNOS = { bg = colors.surface0, fg = "NONE" },
+
+          -- cursor itself (GUI cursor block, if your terminal renders it)
+          Cursor = { bg = colors.rosewater, fg = colors.base },
+
+          -- word-under-cursor highlight (built-in LSP references)
+          LspReferenceText = { bg = colors.surface0 },
+          LspReferenceRead = { bg = colors.surface0 },
+          LspReferenceWrite = { bg = colors.surface0, underline = true },
+
+          -- if you use illuminate.nvim instead of built-in LSP highlight
+          IlluminatedWordText = { bg = colors.surface0 },
+          IlluminatedWordRead = { bg = colors.surface0 },
+          IlluminatedWordWrite = { bg = colors.surface0, underline = true },
+        }
+      end,
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
       vim.cmd.colorscheme("catppuccin")
-    end,
-    custom_highlights = function(colors)
-      return {
-        -- ...your Snacks / NormalFloat overrides from before...
-
-        -- text selection (visual mode)
-        Visual = { bg = colors.surface0, fg = "NONE" }, -- lighter than surface1/2
-        VisualNOS = { bg = colors.surface0, fg = "NONE" },
-
-        -- cursor itself (GUI cursor block, if your terminal renders it)
-        Cursor = { bg = colors.rosewater, fg = colors.base },
-
-        -- word-under-cursor highlight (built-in LSP references)
-        LspReferenceText = { bg = colors.surface0 },
-        LspReferenceRead = { bg = colors.surface0 },
-        LspReferenceWrite = { bg = colors.surface0, underline = true },
-
-        -- if you use illuminate.nvim instead of built-in LSP highlight
-        IlluminatedWordText = { bg = colors.surface0 },
-        IlluminatedWordRead = { bg = colors.surface0 },
-        IlluminatedWordWrite = { bg = colors.surface0, underline = true },
-      }
     end,
 }
