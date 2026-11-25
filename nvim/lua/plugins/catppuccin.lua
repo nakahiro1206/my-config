@@ -30,7 +30,8 @@ return {
           VisualNOS = { bg = colors.surface0, fg = "NONE" },
 
           -- cursor itself (GUI cursor block, if your terminal renders it)
-          Cursor = { bg = colors.rosewater, fg = colors.base },
+          -- white cutout text (cursor_text_color/fg=base) keeps the letter legible
+          Cursor = { bg = colors.pink, fg = colors.base },
 
           -- word-under-cursor highlight (built-in LSP references)
           LspReferenceText = { bg = colors.surface0 },
