@@ -4,6 +4,8 @@ gui:
       - green
       - bold
   showIcons: true
+  selectedLineBgColor:
+    - default
 git:
   diffRenderers:
     - colorArg: always
